@@ -1,0 +1,161 @@
+
+## Setup Instructions
+
+### 1. Clone the Repository
+```bash
+git clone <your-repository-url>
+cd <repository-name>
+```
+
+### 2. Create and Activate Virtual Environment
+```bash
+# Create virtual environment
+python -m venv venv
+
+# Activate virtual environment
+# For Windows:
+venv\Scripts\activate
+# For Linux/Mac:
+source venv/bin/activate
+```
+
+### 3. Install UV (Fast Python Package Installer)
+```bash
+# For Windows (using PowerShell):
+pip install uv
+
+# For Linux/Mac:
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+### 4. Install Dependencies
+```bash
+uv pip install -r requirements.txt
+```
+
+### 5. Configure Environment Variables
+Create a `.env` file in the root directory with the following variables:
+```env
+OPENAI_API_KEY=your_api_key
+OPENAI_BASE_URL=your_base_url
+OPENAI_MODEL_NAME=your_model_name
+VERIFICATION_EMAIL=your_email
+VERIFICATION_EMAIL_PASSWORD=your_app_password
+LOGFIRE_TOKEN=your_logfire_write_token  # For logging and monitoring
+```
+
+### 6. Run the Application
+```bash
+python main.py
+```
+
+## System Components
+
+- **Data Collection Agent**: Gathers patient information
+- **General Verification Agent**: Verifies general information
+- **Medical Verification Agent**: Verifies medical information
+- **Certification Agent**: Generates final certificates
+
+## Features
+
+- Selective verification (general/medical/both)
+- Human-in-the-loop validation
+- Efficient data collection
+- Comprehensive logging
+- Robust error handling
+
+## Note
+Make sure you have Python 3.8+ installed on your system before starting the setup process.
+
+## Overview
+
+This system implements an automated workflow for medical certificate verification using multiple specialized agents that work together to ensure accuracy and compliance. The system handles both general information verification and medical-specific verification through separate agents, with human-in-the-loop validation for quality control.
+
+## Key Components
+
+### Agents
+
+1. **Data Collection Agent (DCA)**
+   - Collects patient information from various document sources
+   - Handles both general and medical information gathering
+   - Processes document paths and extracts relevant data
+
+2. **General Verification Agent (GVA)**
+   - Verifies general patient information
+   - Integrates with government APIs and DigiLocker for identity verification
+   - Ensures compliance with general documentation requirements
+
+3. **Medical Verification Agent (MVA)**
+   - Specializes in medical information verification
+   - Communicates with healthcare providers for medical report verification
+   - Validates medical documentation and diagnoses
+
+4. **Certification Agent (CA)**
+   - Generates final medical certificates
+   - Ensures proper formatting and compliance
+   - Handles certificate storage and management
+
+### Core Features
+
+- **Selective Verification**: Choose which aspects need verification (general, medical, or both)
+- **Human-in-the-Loop Validation**: Manual review and approval process
+- **Efficient Data Collection**: Smart data gathering that only collects what's needed
+- **Comprehensive Logging**: Detailed logging for tracking and debugging
+- **Error Handling**: Robust error management and reporting
+
+## Workflow
+
+1. **Initial Data Collection**
+   - System fetches document paths
+   - DCA collects required information
+
+2. **Verification Process**
+   - GVA verifies general information
+   - MVA verifies medical information
+   - Both verifications can run independently or together
+
+3. **Human Validation**
+   - Results are displayed for review
+   - Options to:
+     - Accept and continue
+     - Partially reject with specific verification needs
+     - Completely reject with reason
+
+4. **Certificate Generation**
+   - Once all verifications pass
+   - CA generates the final certificate
+   - Certificate is saved with proper formatting
+
+## Configuration
+
+The system can be configured through environment variables and the validation handler settings. Key configuration options include:
+
+- Terminal-based validation interface
+- Logging preferences
+- API endpoints and credentials
+- Verification timeouts and retries
+
+## Error Handling
+
+The system implements comprehensive error handling:
+- API communication errors
+- Data validation failures
+- Verification timeouts
+- File processing errors
+- Email communication issues
+
+## Logging
+
+Detailed logging is implemented using logfire:
+- Operation tracking
+- Error reporting
+- Verification status updates
+- System state changes
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+[Your License Here] 
