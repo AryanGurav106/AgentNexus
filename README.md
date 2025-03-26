@@ -1,4 +1,4 @@
-# NexusAI: Intelligent Multi-Agent Document Verification System
+# AgentNexus: Intelligent Multi-Agent Document Verification System
 
 A sophisticated multi-agent system for collecting, verifying, and generating medical certificates with human-in-the-loop validation.
 
