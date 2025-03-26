@@ -6,8 +6,8 @@ A sophisticated multi-agent system for collecting, verifying, and generating med
 
 ### 1. Clone the Repository
 ```bash
-git clone <your-repository-url>
-cd <repository-name>
+git clone https://github.com/AryanGurav106/AgentNexus.git
+cd AgentNexus
 ```
 
 ### 2. Create and Activate Virtual Environment
