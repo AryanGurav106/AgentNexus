@@ -1,3 +1,6 @@
+# NexusAI: Intelligent Multi-Agent Document Verification System
+
+A sophisticated multi-agent system for collecting, verifying, and generating medical certificates with human-in-the-loop validation.
 
 ## Setup Instructions
 
@@ -69,7 +72,7 @@ Make sure you have Python 3.8+ installed on your system before starting the setu
 
 ## Overview
 
-This system implements an automated workflow for medical certificate verification using multiple specialized agents that work together to ensure accuracy and compliance. The system handles both general information verification and medical-specific verification through separate agents, with human-in-the-loop validation for quality control.
+NexusAI is an advanced document verification system that leverages a network of specialized AI agents working in harmony to ensure the accuracy and authenticity of medical certificates. Each agent operates as a node in our intelligent verification network, bringing unique expertise to the validation process.
 
 ## Key Components
 
