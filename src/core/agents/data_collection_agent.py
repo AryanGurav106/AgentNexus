@@ -4,10 +4,10 @@ from pydantic import BaseModel
 from pydantic_ai.settings import ModelSettings
 import os
 from dotenv import load_dotenv
-from utils.openai_client import get_client
+from core.utils.openai_client import get_client
 from pydantic_ai.models.openai import OpenAIModel
 from typing import Dict, List, Optional
-from tools.extractor import extract_from_pdf, extract_from_docx, extract_from_image, extract_generic_text
+from core.tools.extractor import extract_from_pdf, extract_from_docx, extract_from_image, extract_generic_text
 load_dotenv()
 
 class ExtractionOutput(BaseModel):
@@ -53,16 +53,32 @@ Also you will call tools only one at a time.Dont call multiple tools at a time. 
      - Government-issued IDs with validation
      - Employment/education history
    
-   - Build medical_details dictionary:
+   - Build medical_details dictionary (MANDATORY FIELDS):
      - Medical history timeline
      - Treatment records with dates
      - Medication/allergy cross-references
      - Clinical findings and measurements
+     - Emergency contact information (MANDATORY)
+     - Healthcare provider contacts (MANDATORY) with complete contact details:
+       * Email address (MANDATORY)
+       * Phone number (IF PRESENT IN THE DOCUMENT)
+       * Physical address (IF PRESENT IN THE DOCUMENT)
+     - Insurance information
+     - Pharmacy details
+     - Patient's primary contact information (MANDATORY):
+       * Email address (MANDATORY)
+       * Phone number (MANDATORY)
+       * Physical address (MANDATORY)
+     - Alternative contact methods
+     - Preferred communication channels
+     NOTE: All contact information fields marked as MANDATORY must be included. If any mandatory contact information is missing, flag it as "MISSING" in the output.
 
 5. Validation & Error Handling:
    - Cross-verify between documents
    - Flag conflicting information
    - Maintain error log with source references
+   - Ensure all mandatory contact information is present
+   - If mandatory contact information is missing, include a warning in the error log
 </processing_stages>
 
 <output_specification>
@@ -116,6 +132,60 @@ Also you will call tools only one at a time.Dont call multiple tools at a time. 
             "PIN Code": "110092",
             "Country": "India"
         }
+    },
+    "emergency_contacts": [
+        {
+            "Name": "Rajesh Verma",
+            "Relationship": "Father",
+            "Phone": "+91 9876543210",
+            "Address": "Same as patient",
+            "Priority": "Primary"
+        },
+        {
+            "Name": "Priya Verma",
+            "Relationship": "Spouse",
+            "Phone": "+91 9876543211",
+            "Address": "Same as patient",
+            "Priority": "Secondary"
+        }
+    ],
+    "healthcare_providers": [
+        {
+            "Name": "Dr. Emily Carter",
+            "Specialty": "Internal Medicine",
+            "Phone": "+91 9876543212",
+            "Email": "emily.carter@hospital.com",
+            "Address": "City Hospital, New Delhi",
+            "Is Primary Care": true
+        },
+        {
+            "Name": "Dr. Michael Andrews",
+            "Specialty": "Cardiologist",
+            "Phone": "+91 9876543213",
+            "Email": "michael.andrews@hospital.com",
+            "Address": "Heart Care Center, New Delhi",
+            "Is Primary Care": false
+        }
+    ],
+    "insurance_info": {
+        "Provider": "HealthCare Insurance Ltd",
+        "Policy Number": "HC123456789",
+        "Group Number": "GRP987654",
+        "Type": "Family Coverage",
+        "Valid Until": "31/12/2025",
+        "Contact": {
+            "Phone": "1800-123-4567",
+            "Email": "support@healthcareinsurance.com",
+            "Website": "www.healthcareinsurance.com"
+        }
+    },
+    "pharmacy_details": {
+        "Name": "MediCare Pharmacy",
+        "Address": "123 Health Street, New Delhi",
+        "Phone": "+91 9876543214",
+        "Email": "orders@medicarepharmacy.com",
+        "Operating Hours": "24/7",
+        "Is Preferred": true
     },
     "medical_history": {
         "Chronic Conditions": ["Hypertension", "Type 2 Diabetes"],
@@ -190,7 +260,7 @@ DCA_agent = Agent(
 
 def fetch_document_paths(file_types: List[str] = ['.pdf', '.docx', '.png', '.jpg', '.jpeg'])->Dict[str, List[str]]:
     """
-    Retrieves document paths from the 'documents' folder located at the same directory level as the 'agent' folder.
+    Retrieves document paths from the 'docs' folder in the AgentNexus directory.
 
     Parameters:
         file_types (List[str]): A list of file extensions to include (e.g., ['.pdf', '.docx']).
@@ -205,11 +275,11 @@ def fetch_document_paths(file_types: List[str] = ['.pdf', '.docx', '.png', '.jpg
         # Get the absolute path of the current script
         script_dir = os.path.dirname(os.path.abspath(__file__))
 
-        # Construct the absolute path to the 'documents' folder
-        folder_path = os.path.join(script_dir, '..', 'documents')
+        # Construct the absolute path to the 'docs' folder in AgentNexus
+        folder_path = os.path.join(script_dir, '..', '..', '..', 'docs')
         folder_path = os.path.abspath(folder_path)
 
-        # Ensure the 'documents' folder exists; create it if it doesn't
+        # Ensure the 'docs' folder exists; create it if it doesn't
         os.makedirs(folder_path, exist_ok=True)
 
         # Walk through the directory to find files with the specified extensions

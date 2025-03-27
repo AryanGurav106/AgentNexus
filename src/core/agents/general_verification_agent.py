@@ -5,7 +5,7 @@ from pydantic import BaseModel
 from pydantic_ai.settings import ModelSettings
 import os
 from dotenv import load_dotenv
-from utils.openai_client import get_client
+from core.utils.openai_client import get_client
 from pydantic_ai.models.openai import OpenAIModel
 from typing import Dict, List, Optional
 import httpx

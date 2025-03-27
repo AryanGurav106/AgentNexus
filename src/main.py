@@ -1,7 +1,7 @@
-from orchestrator import Orchestrator
+from core.orchestrator import Orchestrator
 import asyncio
 import uvicorn
-from mock_api.server import app
+from server.verification_routes import app
 import threading
 
 def run_server():

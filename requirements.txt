@@ -145,4 +145,10 @@ sendgrid==6.11.0
 google-auth-oauthlib==1.2.0
 google-auth-httplib2==0.2.0
 cairosvg>=2.7.1
-
+pypdf>=3.16.5
+opencv-python>=4.8.0
+pytesseract>=0.3.10
+python-docx>=0.8.11
+docx2txt>=0.8
+chardet>=5.2.0
+PyMuPDF>=1.23.8

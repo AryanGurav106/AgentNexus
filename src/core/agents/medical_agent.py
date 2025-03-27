@@ -5,7 +5,7 @@ from pydantic import BaseModel
 from pydantic_ai.settings import ModelSettings
 import os
 from dotenv import load_dotenv
-from utils.openai_client import get_client
+from core.utils.openai_client import get_client
 from pydantic_ai.models.openai import OpenAIModel
 from typing import Dict, List, Optional
 import smtplib
@@ -15,13 +15,6 @@ from email.mime.application import MIMEApplication
 import imaplib
 import email
 import time
-import base64
-from sendgrid import SendGridAPIClient
-from sendgrid.helpers.mail import Mail, Email, To, Content, Attachment, FileContent, FileName, FileType, Disposition
-from google.oauth2.credentials import Credentials
-from google_auth_oauthlib.flow import InstalledAppFlow
-from google.auth.transport.requests import Request
-import pickle
 
 load_dotenv()
 

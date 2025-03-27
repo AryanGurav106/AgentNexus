@@ -1,11 +1,11 @@
 import datetime
 import logfire
 import asyncio
-from agents.data_collection_agent import DCA_agent, fetch_document_paths
-from agents.general_verification_agent import GVA_agent
-from agents.medical_agent import MVA_agent
-from agents.certification_agent import CA_agent
-from utils.validation_handler import ValidationHandler, VerificationType
+from core.agents.data_collection_agent import DCA_agent, fetch_document_paths
+from core.agents.general_verification_agent import GVA_agent
+from core.agents.medical_agent import MVA_agent
+from core.agents.certification_agent import CA_agent
+from core.utils.validation_handler import ValidationHandler, VerificationType
 from typing import List, Tuple, Dict, Optional
 
 logfire.configure(send_to_logfire='if-token-present', scrubbing=False)
@@ -133,7 +133,7 @@ class Orchestrator:
                 "general_info": self.general_info,
                 "medical_info": self.medical_info
             }
-
+            
             certificate_output = await CA_agent.run(
                 user_prompt=f"Generate certificate with verified data: {verified_data}"
             )
