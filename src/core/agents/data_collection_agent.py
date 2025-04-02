@@ -4,10 +4,10 @@ from pydantic import BaseModel
 from pydantic_ai.settings import ModelSettings
 import os
 from dotenv import load_dotenv
-from core.utils.openai_client import get_client
+from src.core.utils.openai_client import get_client
 from pydantic_ai.models.openai import OpenAIModel
 from typing import Dict, List, Optional
-from core.tools.extractor import extract_from_pdf, extract_from_docx, extract_from_image, extract_generic_text
+from src.core.tools.extractor import extract_from_pdf, extract_from_docx, extract_from_image, extract_generic_text
 load_dotenv()
 
 class ExtractionOutput(BaseModel):

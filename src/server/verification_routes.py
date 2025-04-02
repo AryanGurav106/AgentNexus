@@ -1,15 +1,14 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import Dict, Optional
-import uvicorn
 from datetime import datetime
 
-app = FastAPI()
+router = APIRouter(prefix="/api")
 
 class VerificationRequest(BaseModel):
     info: Dict[str, str]
 
-@app.post("/api/gov/verify")
+@router.post("/gov/verify")
 async def verify_gov(request: VerificationRequest):
     # Simulate government API verification
     return {
@@ -23,7 +22,7 @@ async def verify_gov(request: VerificationRequest):
         }
     }
 
-@app.post("/api/digilocker/verify")
+@router.post("/digilocker/verify")
 async def verify_digilocker(request: VerificationRequest):
     # Simulate DigiLocker API verification
     return {
@@ -36,7 +35,4 @@ async def verify_digilocker(request: VerificationRequest):
             "last_verified": datetime.utcnow().strftime("%Y-%m-%d"),
             "issuer": "UIDAI"
         }
-    }
-
-if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000) 
+    } 

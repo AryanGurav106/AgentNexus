@@ -1,7 +1,7 @@
-from core.orchestrator import Orchestrator
+from src.core.orchestrator import Orchestrator
 import asyncio
 import uvicorn
-from server.verification_routes import app
+from src.api.main import app
 import threading
 
 def run_server():
@@ -16,7 +16,7 @@ async def main():
     # Wait a moment for the server to start
     await asyncio.sleep(1)
     
-    # Run the orchestrator
+    # Run the orchestrator in terminal mode
     orchestrator = Orchestrator()
     await orchestrator.run()
 

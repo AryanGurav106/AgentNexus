@@ -47,10 +47,32 @@ VERIFICATION_EMAIL_PASSWORD=your_app_password
 LOGFIRE_TOKEN=your_logfire_write_token  # For logging and monitoring
 ```
 
-### 6. Run the Application
+### 6. Frontend Setup
 ```bash
-python main.py
+# Navigate to the frontend directory
+cd frontend
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
 ```
+
+### 7. Run the Application
+```bash
+# Navigate back to the root directory (if you were in the frontend directory)
+cd ..
+
+# Start the backend API server
+python -m src.api.main
+```
+
+## Accessing the Application
+
+- **Backend API**: http://localhost:8000
+- **Frontend UI**: http://localhost:5173
+- **API Documentation**: http://localhost:8000/docs
 
 ## System Components
 

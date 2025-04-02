@@ -497,21 +497,22 @@ async def generate_certificate(data: Dict[str, Any], output_path: str = None) ->
     """Generates a professional athlete verification certificate using HTML"""
     
     try:
-        # Create a default output path if none provided
-        if not output_path:
-            current_dir = os.getcwd()
-            certificates_dir = os.path.join(current_dir, "certificates")
-            filename = f"certificate_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
-            output_path = os.path.join(certificates_dir, filename)
+        # Always create certificates in the dedicated certificates folder
+        current_dir = os.getcwd()
+        certificates_dir = os.path.join(current_dir, "certificates")
         
-        # Ensure output_path has .png extension
-        if not output_path.lower().endswith('.png'):
-            output_path = os.path.splitext(output_path)[0] + '.png'
+        # Ensure certificates directory exists
+        os.makedirs(certificates_dir, exist_ok=True)
         
-        # Create the output directory if it doesn't exist
-        output_dir = os.path.dirname(output_path)
-        if output_dir:
-            os.makedirs(output_dir, exist_ok=True)
+        # Generate a unique filename based on timestamp and athlete name
+        athlete_name = data.get("general_info", {}).get("Full Name", "Unknown")
+        sanitized_name = "".join(c if c.isalnum() else "_" for c in athlete_name)
+        filename = f"certificate_{sanitized_name}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
+        
+        # Create the full output path in the certificates directory
+        output_path = os.path.join(certificates_dir, filename)
+        
+        logfire.info(f"Storing certificate in dedicated directory: {certificates_dir}")
         
         # Transform the input data into certificate format
         certificate_data = transform_data_to_certificate_format(data)
