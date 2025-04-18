@@ -52,3 +52,4 @@ tests/*
 # OS specific
 .DS_Store
 Thumbs.db
+certificates/

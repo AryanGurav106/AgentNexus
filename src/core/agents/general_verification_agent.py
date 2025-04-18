@@ -5,8 +5,8 @@ from pydantic import BaseModel
 from pydantic_ai.settings import ModelSettings
 import os
 from dotenv import load_dotenv
-from src.core.utils.openai_client import get_client
-from pydantic_ai.models.openai import OpenAIModel
+from src.core.utils.anthropic_client import get_client
+from pydantic_ai.models.anthropic import AnthropicModel
 from typing import Dict, List, Optional
 import httpx
 import json
@@ -72,7 +72,7 @@ Your task is to systematically verify the provided information and return the ve
 """
 
 GVA_client = get_client()
-GVA_model = OpenAIModel(model_name=os.getenv("OPENAI_MODEL_NAME"), openai_client=GVA_client)
+GVA_model = AnthropicModel(model_name=os.getenv("ANTHROPIC_MODEL_NAME"), anthropic_client=GVA_client)
 GVA_agent = Agent(
     model=GVA_model,
     name="General Verification Agent",

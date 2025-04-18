@@ -435,9 +435,12 @@ class Orchestrator:
                     "medical_info": self.medical_info
                 }
                 
+                # Log the data being sent to certification agent
+                logfire.info(f"Passing verified data to Certification Agent: {json.dumps(verified_data, default=str)}")
+                
                 try:
                     certificate_output = await CA_agent.run(
-                        user_prompt=f"Generate certificate with verified data: {verified_data}"
+                        user_prompt=f"Generate certificate with the following verified data: {json.dumps(verified_data, default=str)}"
                     )
                     certificate_path = certificate_output.data.certificate_path
                     logfire.info(f"Certificate saved at path:{certificate_path}")
@@ -471,6 +474,7 @@ class Orchestrator:
                         "data": asdict(step)
                     })
                     raise Exception(f"Certificate generation failed: {str(e)}")
+                
             else:
                 # Terminal mode - run with validation loop
                 additional_info_needed = None
@@ -504,8 +508,11 @@ class Orchestrator:
                             "medical_info": self.medical_info
                         }
                         
+                        # Log the data being sent to certification agent
+                        logfire.info(f"Passing verified data to Certification Agent (terminal mode): {json.dumps(verified_data, default=str)}")
+                        
                         certificate_output = await CA_agent.run(
-                            user_prompt=f"Generate certificate with verified data: {verified_data}"
+                            user_prompt=f"Generate certificate with the following verified data: {json.dumps(verified_data, default=str)}"
                         )
                         certificate_path = certificate_output.data.certificate_path
                         logfire.info(f"Certificate saved at path:{certificate_path}")

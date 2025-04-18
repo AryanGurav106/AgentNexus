@@ -4,8 +4,8 @@ from pydantic import BaseModel
 from pydantic_ai.settings import ModelSettings
 import os
 from dotenv import load_dotenv
-from src.core.utils.openai_client import get_client
-from pydantic_ai.models.openai import OpenAIModel
+from src.core.utils.anthropic_client import get_client
+from pydantic_ai.models.anthropic import AnthropicModel
 from typing import Dict, List, Optional
 from src.core.tools.extractor import extract_from_pdf, extract_from_docx, extract_from_image, extract_generic_text
 load_dotenv()
@@ -246,7 +246,7 @@ above example is subjective you can change the record according to report provid
 """
 
 DCA_client = get_client()
-DCA_model = OpenAIModel(model_name=os.getenv("OPENAI_MODEL_NAME"), openai_client=DCA_client)
+DCA_model = AnthropicModel(model_name=os.getenv("ANTHROPIC_MODEL_NAME"), anthropic_client=DCA_client)
 DCA_agent = Agent(
     model=DCA_model,
     name="Data Collection Agent",

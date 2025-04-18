@@ -1,5 +1,6 @@
-from fastapi import FastAPI, UploadFile, File, Form, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, UploadFile, File, Form, WebSocket, WebSocketDisconnect, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from typing import Dict, List, Optional, Any
 from datetime import datetime
 import json
@@ -740,6 +741,41 @@ async def submit_validation_result(result: ValidationResultRequest):
         print(f"Error processing validation result: {str(e)}")
         traceback.print_exc()
         return {"error": f"Failed to process validation result: {str(e)}"}
+
+@app.get("/api/certificates/download")
+async def download_certificate(path: str):
+    """Download a certificate file by its path"""
+    try:
+        # Handle Windows paths with backslashes
+        path = path.replace('\\', '/')
+        
+        # Try to find the certificate if the full path isn't working
+        if not os.path.exists(path):
+            # Try to extract the filename only and search in the certificates directory
+            filename = os.path.basename(path)
+            certificates_dir = os.path.join(os.getcwd(), "certificates")
+            alternate_path = os.path.join(certificates_dir, filename)
+            
+            if os.path.exists(alternate_path):
+                path = alternate_path
+            else:
+                raise HTTPException(status_code=404, detail="Certificate file not found")
+        
+        # Security check - ensure the file is in the certificates directory or is a PNG file
+        certificates_dir = os.path.join(os.getcwd(), "certificates")
+        if not (os.path.abspath(path).startswith(os.path.abspath(certificates_dir)) or path.lower().endswith('.png')):
+            raise HTTPException(status_code=403, detail="Access denied: File is outside the certificates directory")
+        
+        # Return the file as a downloadable response
+        return FileResponse(
+            path=path,
+            media_type="image/png",
+            filename=os.path.basename(path)
+        )
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error downloading certificate: {str(e)}")
 
 if __name__ == "__main__":
     uvicorn.run("src.api.main:app", host="0.0.0.0", port=8000, reload=True) 
