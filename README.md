@@ -2,6 +2,35 @@
 
 A sophisticated multi-agent system for collecting, verifying, and generating medical certificates with human-in-the-loop validation.
 
+## Tech Stack
+
+### Backend
+- **Python 3.11**: Core programming language
+- **FastAPI**: High-performance API framework
+- **SQLAlchemy**: SQL toolkit and ORM
+- **Alembic**: Database migration tool
+- **PostgreSQL**: Relational database
+- **OpenAI & Anthropic**: AI models for agent capabilities
+- **Pydantic**: Data validation and settings management
+- **Uvicorn**: ASGI server
+- **PDF Processing**: pdfminer-six, pdfplumber, PyMuPDF, pypdf
+- **OCR**: pytesseract, opencv-python
+- **Email**: aiosmtplib, sendgrid
+- **Authentication**: supertokens-python, bcrypt
+- **Monitoring**: logfire
+
+### Frontend
+- **TypeScript**: Programming language
+- **React 19**: UI framework
+- **Vite**: Build tool
+- **Material UI 7**: Component library
+- **Framer Motion**: Animation library
+
+### DevOps & Infrastructure
+- **Docker**: Containerization
+- **Git**: Version control
+- **Environment Variables**: Configuration management
+
 ## Setup Instructions
 
 ### 1. Clone the Repository
@@ -66,6 +95,18 @@ cd ..
 
 # Start the backend API server
 python -m src.api.main
+
+# Or run the full application with orchestrator
+python -m src.main
+```
+
+### 8. Docker Setup (Alternative)
+```bash
+# Build the Docker image
+docker build -t agentnexus .
+
+# Run the container
+docker run -p 8000:8000 --env-file .env agentnexus
 ```
 
 ## Accessing the Application
